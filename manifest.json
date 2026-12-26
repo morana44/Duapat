@@ -1,0 +1,17 @@
+{
+  "name": "Duapat",
+  "short_name": "Duapat",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#155734",
+  "theme_color": "#155734",
+  "icons": [
+    {
+      "src": "assets/icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kartu 24 — No Luck, Just Logic</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <title>Duapat</title>
+  <meta name="theme-color" content="#155734">
+
+  <!-- Ikon tab browser (favicon) & ikon Home Screen iPhone -->
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+
+  <!-- Biar dikenali sebagai web app (Android/Chrome) -->
+  <link rel="manifest" href="manifest.json">
+
+</head>
+<body>
+  <main id="game-table" class="table-screen">
+    <header id="target-banner" class="target-banner">
+      <div class="banner-meta">
+        <span id="round-label">Ronde 1/8</span>
+        <span id="double-badge" class="badge-double hidden">x2 POIN</span>
+      </div>
+      <div id="target-value" class="target-value">24</div>
+      <div id="expr-display" class="expr-display hidden"></div>
+      <div id="timer-wrap" class="timer-wrap hidden">
+        <div id="timer-bar" class="timer-bar"></div>
+        <span id="timer-text" class="timer-text">30</span>
+      </div>
+    </header>
+
+    <section id="card-grid" class="card-grid" aria-label="Empat kartu di meja">
+      <div class="card-slot" data-slot="0">
+        <div class="card card--black" data-card-index="0">
+          <span class="card-corner top">Q<br>♠</span>
+          <span class="card-center">♛</span>
+          <span class="card-corner bottom">Q<br>♠</span>
+        </div>
+      </div>
+      <div class="card-slot" data-slot="1">
+        <div class="card card--red" data-card-index="1">
+          <span class="card-corner top">6<br>♥</span>
+          <span class="card-center">♥</span>
+          <span class="card-corner bottom">6<br>♥</span>
+        </div>
+      </div>
+      <div class="card-slot" data-slot="2">
+        <div class="card card--black" data-card-index="2">
+          <span class="card-corner top">7<br>♣</span>
+          <span class="card-center">♣</span>
+          <span class="card-corner bottom">7<br>♣</span>
+        </div>
+      </div>
+      <div class="card-slot" data-slot="3">
+        <div class="card card--red" data-card-index="3">
+          <span class="card-corner top">8<br>♥</span>
+          <span class="card-center">♥</span>
+          <span class="card-corner bottom">8<br>♥</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="bottom-controls">
+      <button id="btn-menu" class="icon-btn-small" type="button" title="Menu" aria-label="Menu">☰</button>
+      <button id="btn-reset-cards" class="btn-reset-main" type="button" title="Reset kartu" aria-label="Reset kombinasi">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 4V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+        </svg>
+      </button>
+      <button id="btn-mute" class="icon-btn-small" type="button" title="Suara" aria-label="Suara">🔊</button>
+    </div>
+
+    <div id="deck-pile" class="deck-pile" aria-hidden="true">
+      <div class="deck-fallback">
+        <small>No luck.<br>Just logic.</small>
+      </div>
+    </div>
+
+    <div class="player-zone zone-tl" data-player="0">
+      <button class="player-pad" type="button" data-player="0" aria-label="Tombol Player 1">
+        <svg class="player-icon suit-cream" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2C10.2 5.4 4.5 9.6 4.5 13.8a4.2 4.2 0 0 0 4.2 4.1c1.1 0 2-.4 2.6-1.1-.2 1.8-.9 3.4-2.3 4.2h6c-1.4-.8-2.1-2.4-2.3-4.2.6.7 1.5 1.1 2.6 1.1a4.2 4.2 0 0 0 4.2-4.1C19.5 9.6 13.8 5.4 12 2z"/>
+        </svg>
+        <span class="player-order hidden">1</span>
+      </button>
+      <div class="player-info">
+        <span class="player-name">Player 1</span>
+        <span class="player-score">0 pt</span>
+      </div>
+      <button class="corner-mini-btn" type="button" data-action="undo" title="Undo" aria-label="Undo P1">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5V2L8 6l4 4V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5c0 3.87 3.13 7 7 7s7-3.13 7-7-3.13-7-7-7z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="player-zone zone-tr" data-player="1">
+      <button class="player-pad" type="button" data-player="1" aria-label="Tombol Player 2">
+        <svg class="player-icon suit-red" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21.2s-7.5-4.8-7.5-11.2a4.6 4.6 0 0 1 7.5-3.6A4.6 4.6 0 0 1 19.5 10c0 6.4-7.5 11.2-7.5 11.2z"/>
+        </svg>
+        <span class="player-order hidden">2</span>
+      </button>
+      <div class="player-info">
+        <span class="player-name">Player 2</span>
+        <span class="player-score">0 pt</span>
+      </div>
+      <button class="corner-mini-btn" type="button" data-action="undo" title="Undo" aria-label="Undo P2">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5V2L8 6l4 4V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5c0 3.87 3.13 7 7 7s7-3.13 7-7-3.13-7-7-7z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="player-zone zone-bl" data-player="2">
+      <button class="player-pad" type="button" data-player="2" aria-label="Tombol Player 3">
+        <svg class="player-icon suit-red" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.2L19.4 12L12 21.8L4.6 12Z"/>
+        </svg>
+        <span class="player-order hidden">3</span>
+      </button>
+      <div class="player-info">
+        <span class="player-name">Player 3</span>
+        <span class="player-score">0 pt</span>
+      </div>
+      <button class="corner-mini-btn" type="button" data-action="undo" title="Undo" aria-label="Undo P3">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5V2L8 6l4 4V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5c0 3.87 3.13 7 7 7s7-3.13 7-7-3.13-7-7-7z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="player-zone zone-br" data-player="3">
+      <button class="player-pad" type="button" data-player="3" aria-label="Tombol Player 4">
+        <svg class="player-icon suit-cream" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="7.2" r="3.9"/>
+          <circle cx="8.1" cy="12.8" r="3.9"/>
+          <circle cx="15.9" cy="12.8" r="3.9"/>
+          <path d="M10.9 13h2.2l.5 4.6c.2 1.5.8 2.4 2 3.4H8.4c1.2-1 1.8-1.9 2-3.4z"/>
+        </svg>
+        <span class="player-order hidden">4</span>
+      </button>
+      <div class="player-info">
+        <span class="player-name">Player 4</span>
+        <span class="player-score">0 pt</span>
+      </div>
+      <button class="corner-mini-btn" type="button" data-action="undo" title="Undo" aria-label="Undo P4">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5V2L8 6l4 4V7c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5H5c0 3.87 3.13 7 7 7s7-3.13 7-7-3.13-7-7-7z"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <div id="modal-setup" class="modal-backdrop hidden"></div>
+  <div id="modal-operator" class="modal-backdrop hidden"></div>
+  <div id="modal-endgame" class="modal-backdrop hidden"></div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
